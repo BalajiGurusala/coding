@@ -1,11 +1,27 @@
 '''
 The n-queens puzzle is the problem of placing n queens on an n x n chess
 board such that no two queens threaten each other. 
-Given an integer n, return all distinct solutions to the n-queens puzzle.'''
+Given an integer n, return all distinct solutions to the n-queens puzzle.
+Time Complexity: O(n!) in the worst case, as we try to place a queen in each row and backtrack if necessary.
+Space Complexity: O(n) due to the recursion stack and the slate array.
+Auxiliary Space Complexity: O(n) due to the recursion stack and the slate array.
+Total Space Complexity: O(n) due to the recursion stack and the slate array.
+
+'''
 
 from unittest import result
 
 
+'''
+ find_all_arrangements follows a direct backtracking pattern:
+
+Choose a column for the next row.
+Add it to slate.
+Check whether the newly placed queen conflicts with earlier queens.
+Recurse, then undo the choice.
+Here, slate[row] records the queen’s column, so the board is represented compactly. The “scout and report” version is just another way to structure the search—not a required template. Use the version that feels clearer to you.
+
+'''
 def find_all_arrangements(n):
     """
     Args:
@@ -37,8 +53,11 @@ def n_queen_helper(n, i, slate=None, result=None, used=None):
     
     #base case if any of two queens are in the same column then it's not a valid case
     #compare newly added queen is in the same column as any of the previously added queens
+    #lastQ is the current Queen which mus tbe compared with all the previously added queens
     lastQ = len(slate)-1
     for earlQ in range(lastQ):
+        #check if the newly added queen is in the same column as any of the previously added queens
+        #This check is not required because we are already keeping track of used columns in the 'used' array.   
         if slate[earlQ] == slate[lastQ]:
             return
     
@@ -65,7 +84,7 @@ def n_queen_helper(n, i, slate=None, result=None, used=None):
             used[col] = False
     return result
     
-print(find_all_arrangements(4))
+print(find_all_arrangements(8))
 
 '''
 Using universal backtracking template (scout & report) to solve sudoku puzzle
@@ -115,4 +134,4 @@ def is_valid_queen(board, row, col, n):
                     return False
     return True
 
-print(solve_n_queens_scout_report(4))
+print(solve_n_queens_scout_report(8))

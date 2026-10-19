@@ -32,6 +32,18 @@ Output:
 [9, 2, 1, 7, 3, 4, 8, 6, 5]
 ]
 
+Time Complexity: O(9 ^ E) where E is the number of empty cells.
+
+At each empty cell, you can branch into up to 9 choices.
+If there are E empty cells, tree depth is E.
+So total number of branches/nodes is roughly (9^E).
+
+for each empty cell, you do addition work 9+9+9 (checking row, column, and 3x3 subgrid)
+So the total work per node is O(27) and the overall time complexity is O(27 * 9^E) 
+which simplifies to O(9^E).
+
+Space Complexity: O(E) where E is the number of empty cells, due to the recursion stack.
+Auxiliary Space: O(E) where E is the number of empty cells, due to the recursion stack.
 '''
 
 def solve_sudoku_puzzle(board):
@@ -54,6 +66,20 @@ def sudoku_helper(board):
                 for num in range(1,10):
                     if is_valid(board, row, col, num):
                         board[row][col] = num
+                        '''
+                        why backtracking is needed here! Let's take an example what number goes in row 0, col 4
+                        The solver scans row by row, so it reaches (row=0, col=3) before (row=0, col=4). In the supplied puzzle, (0,3) is initially empty.
+                        Suppose recursion solves (0,3) as 1. Then, at (0,4), it tries digits from 1 to 9:
+                        1 is already in the row, so it’s rejected.
+                        2 passes the row, column, and 3×3-box checks, so it is locally valid. 
+                        The solver places it and calls sudoku_helper(board) to try the remaining cells.
+                        If that choice eventually leads to a cell with no valid digit, the recursive call returns False. 
+                        The solver resets (0,4) to 0 and tries the next candidate.
+                        6 is also locally valid, and it is the value used in the supplied solution.
+                        That recursive call is how the solver tests whether a locally valid choice can lead to a complete solution.
+                        The important distinction is: is_valid checks whether a number is valid right now, 
+                        not whether it guarantees a complete solution.
+                        '''
                         if sudoku_helper(board):
                             return True
                         else:
@@ -75,6 +101,10 @@ def is_valid(board, row, col, currDigit):
             return False
 
     #check if the newly added digit is a duplcaite within 3*3 subgrid
+    '''
+    The 3×3 subgrid must start at a multiple of 3, not necessarily at the current 
+    cell’s row and column.
+    '''
     gridColNum = (col//3) * 3
     gridRowNum = (row//3) * 3
     

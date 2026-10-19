@@ -5,6 +5,10 @@ Given n, find the nth number
 '''
 
 #Bottom Up approach
+'''Bottom Up approach
+Time Complexity: O(n) where n is the position of the number in the sequence.
+Space Complexity: O(1) as we are using constant extra space.
+'''
 def addSeq(n, b1, b2):
     """
     Args:
@@ -30,7 +34,17 @@ def addSeq(n, b1, b2):
 
 addSeq(4, 2, 4)
 
-#Top Down approach with out memoization
+#Top Down approach without memoization
+'''Top Down approach without memoization
+Time Complexity: O(2^n) where n is the position of the number in the sequence.
+Space Complexity: O(n) as we are using recursion stack.
+
+The runtime follows the recurrence T(n) = T(n−1) + T(n−2) + O(1), because each call 
+makes two recursive calls.
+Its tight time complexity is Θ(φⁿ), where φ ≈ 1.618 (the golden ratio). 
+It’s often given as the looser upper bound O(2ⁿ).
+'''
+
 def addSeqRecursive(n, b1, b2):
     """
     Args:
@@ -50,7 +64,11 @@ def addSeqRecursive(n, b1, b2):
 
 print(addSeqRecursive(4, 2, 4))
 
-#Top Down approach with out memoization
+#Top Down approach without memoization
+'''Top Down approach without memoization   
+Time Complexity: O(2^n) where n is the position of the number in the sequence.
+Space Complexity: O(n) as we are using recursion stack.
+'''
 def fibonacci(n):
     """
     Args:
@@ -67,6 +85,11 @@ def fibonacci(n):
     return fibonacci(n-1) + fibonacci(n-2)
 
 #Bottom Up approach
+'''Bottom Up approach
+Time Complexity: O(n) where n is the position of the number in the sequence.
+Space Complexity: O(1) as we are using constant extra space.
+'''
+
 def fibonacciIterative(n):
     """
     Args:
@@ -88,6 +111,10 @@ def fibonacciIterative(n):
 print(fibonacciIterative(4))
 
 #Top Down approach with memoization
+'''Top Down approach with memoization
+Time Complexity: O(n) where n is the position of the number in the sequence.
+Space Complexity: O(n) as we are using recursion stack and memoization dictionary.
+'''
 def fibonacciMemo(n, memo=None):
     """
     Args:

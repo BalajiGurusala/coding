@@ -9,7 +9,15 @@ For example, if n = 2, the possible binary strings are:
 11  
 '''
 
-#Depth first approach
+'''Depth first approach
+Time Complexity: O(2^n) where n is the length of the binary string.
+Space Complexity: O(n) where n is the length of the binary string.
+space complexity is due to the recursion stack.
+O(n.2^n) where n is the length of the binary string. 
+This accounts for the space needed to store all binary strings.
+'''
+
+
 def generate_binary_strings_recursive(n, current_string='', result=None):
     """
     Args:
@@ -36,7 +44,14 @@ def generate_binary_strings_recursive(n, current_string='', result=None):
 print(generate_binary_strings_recursive(3))
 
 
-#Breadth first approach
+'''Breadth first approach
+Time Complexity: O(2^n) where n is the length of the binary string.
+Space Complexity: O(n) where n is the length of the binary string.
+space complexity is due to the recursion stack.
+O(n.2^n) where n is the length of the binary string. 
+This accounts for the space needed to store all binary strings.
+'''
+    
 def generate_binary_strings_rec_iter(n):
     """
     Args:

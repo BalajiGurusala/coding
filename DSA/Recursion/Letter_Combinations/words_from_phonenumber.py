@@ -24,6 +24,11 @@ Output:
 "cfilor",
 "cfilos"
 ]
+
+Time Complexity: O(4^n) where n is the length of the phone number (since the maximum number of letters for a digit is 4)
+Auxiliary Space: O(n) for the recursion stack and the slate list
+Output space complexity: O(4^n) for storing all possible combinations
+Total Space Complexity: O(n + 4^n) where n is the length of the phone number (recursion stack + slate list + output list)
 '''
 def get_words_from_phone_number(phone_number):
     """
@@ -70,4 +75,6 @@ def get_words_from_phone_number(phone_number):
         return result
     
     return get_words_from_phns_helper(0)
+
+print(get_words_from_phone_number("23"))
 print(get_words_from_phone_number("1234567"))

@@ -2,6 +2,16 @@
 all the subsets
 Ouput:
 {}, {1}, {2}, {3}, {1,2}, {1,3}, {2,3},{1,2,3}
+
+Time Complexity: O(2^n) where n is the number of elements in the set.
+The recursion reaches 2ⁿ leaves. At each leaf, list(current_result) copies up to n elements, 
+so the full runtime is O(n · 2ⁿ). O(2ⁿ) is sometimes quoted when ignoring the cost of 
+constructing each subset.
+
+Auxiliary Space: O(n) where n is the number of elements in the set.
+space complexity is due to the recursion stack.
+Output Space: O(n · 2^n) where n is the number of elements in the set. 
+This accounts for the space needed to store all subsets.
 '''
 
 def print_all_subsets(arr, idx, current_result=None, result=None):
@@ -22,6 +32,8 @@ def print_all_subsets(arr, idx, current_result=None, result=None):
     return result
 
 print(print_all_subsets([1,2,3], 0))
+print(print_all_subsets([2,1,2], 0))
+
 
 '''Given a set S = {1,2,2} of n not distinct numbers, print(enumerate) 
 all the subsets

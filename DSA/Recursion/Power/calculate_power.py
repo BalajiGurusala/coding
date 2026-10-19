@@ -1,7 +1,33 @@
 '''
+Given two integers a and b, calculate a raised to the power b (a^b) modulo 1000000007.
+Both a and b are non-negative integers.
+
+The result should be returned modulo 1000000007.
+
+Input:
+{
+ "a": 2,
+ "b": 3
+}
+
+Output:
+8
+
+Time Complexity: O(b) for the naive approach and O(log b) for the optimal approach
+Auxiliary Space: O(b) for the recursion stack in the naive approach and O(log b) for the optimal approach
+Total Space Complexity: O(b) for the naive approach and O(log b) for the optimal approach 
+
 '''
 
-def calculate_power(a, b):
+def calculate_power_loop(a, b):
+    result = 1
+    for _ in range(b):
+        result = (result * a) % 1000000007
+    return result
+
+print(calculate_power_loop(2, 3 ))
+
+def calculate_power_rec(a, b):
     """
     Args:
      a(int64)
@@ -20,7 +46,7 @@ def cal_power_helper(a,b):
     result = a * cal_power_helper(a, b-1)
     
     return result%1000000007
-print(calculate_power(2, 3))
+print(calculate_power_rec(2, 3))
 
 
 def calculate_power_optimal(a, b):

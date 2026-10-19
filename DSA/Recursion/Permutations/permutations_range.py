@@ -9,7 +9,12 @@ Slicing                     N/A                         Worst (O(N2) extra)
 '''
 
 
-#Permutations using Recursion with repetition allowed
+''' Permutations using Recursion with repetition allowed 
+Time Complexity: O(10^n) where n is the length of the permutation.
+Space Complexity: O(n) due to the recursion stack.
+'''
+from sqlite3 import Time
+
 
 def permutations(n, current_string='', result=None):
     if result is None:
@@ -24,7 +29,12 @@ def permutations(n, current_string='', result=None):
 
 print(permutations(2))
 
-''' Permutations using Recursion with repetition not allowed '''
+''' Permutations using Recursion with repetition not allowed 
+
+Time Complexity: O(10!/(10-n)!) where n is the length of the permutation.
+Space Complexity: O(n) due to the recursion stack.
+Space complexity is due to the recursion stack.
+'''
 
 def permutationsNoRepetition(n, current_string='', result=None):
     if result is None:
@@ -79,6 +89,11 @@ Handling Multi-Digit Numbers
 If we use current_string like above, len("1023") is 4, even though it only represents two numbers from the array [10, 23].
 The String problem: You lose the boundary between numbers. You can't tell if "1023" was [10, 2, 3] or [1, 0, 23].
 The List advantage: path = [10, 23] always has a length of 2. It preserves the "integrity" of the original data types.
+
+
+Time Complexity: O(10!/(10-n)!) where n is the length of the permutation.
+Space Complexity: O(n) due to the recursion stack.
+Space complexity is due to the recursion stack.
 '''
 
 def permutationsNoRepetition_v4(n, slate=None, result=None, used=None):
@@ -149,5 +164,5 @@ def permutationsNoRepetition_v5(n, choices, slate=None, result=None, used=None):
 #print(permutationsNoRepetition_v5(2, range(10)))
 #print(permutationsNoRepetition_v5(2, [0,1]))
 #print(permutationsNoRepetition_v5(3, [1,2,1]))
-#print(permutationsNoRepetition_v5(3, [1,2,3]))
-print(permutationsNoRepetition_v5(2, [1,2,3,4]))
+print(permutationsNoRepetition_v5(3, [1,2,3]))
+#print(permutationsNoRepetition_v5(2, [1,2,3,4]))

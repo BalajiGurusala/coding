@@ -3,7 +3,14 @@ Given a collection of numbers, return all possible permutations.
 For example, given [1,2,3], the permutations are:
 [1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], and [3,2,1].
 '''
+'''
+Time Complexity: O(n!) where n is the length of the array.
 
+Input Space: O(n) where n is the length of the array.
+Auxiliary Space: O(n) due to the recursion stack.
+Output Space: O(n*n!) for storing all permutations.
+Total Space Complexity: O(n * n!) where n is the length of the array.
+'''
 def permutations_no_repetition_distinct_v1(n,array, current_string='', result=None, used=None):
     if result is None:
         result = []
@@ -27,6 +34,12 @@ def permutations_no_repetition_distinct_v1(n,array, current_string='', result=No
 
 print(permutations_no_repetition_distinct_v1(3, [1,2,3]))
 
+
+'''
+Time Complexity: O(n!) where n is the length of the array.
+Space Complexity: O(n) due to the recursion stack.
+Space complexity is due to the recursion stack.
+'''
 def permutations_no_repetition_distinct_v2(array, slate=None, result=None, used=None):
     if result is None:
         result = []
@@ -56,6 +69,11 @@ def permutations_no_repetition_distinct_v2(array, slate=None, result=None, used=
 print(permutations_no_repetition_distinct_v2([1,2,3]))
 
 
+'''
+Time Complexity: O(n!) where n is the length of the array.
+Space Complexity: O(n) due to the recursion stack.
+Space complexity is due to the recursion stack.
+'''
 def get_permutations_unique_integers(arr):
     """
     Args:
