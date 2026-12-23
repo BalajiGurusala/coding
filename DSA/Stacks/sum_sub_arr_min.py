@@ -44,11 +44,12 @@ def sum_sub_arr_min_linear(arr):
 
         if not st:
             span = i + 1
+            local_ans[i] += arr[i] * span
         else:
             span = i - st[-1][1]
-            local_ans[i] += local_ans[st[-1][1]]
+            local_ans[i] += arr[i] * span + local_ans[st[-1][1]]
         
-        local_ans[i] += arr[i] * span
+        
         st.append((arr[i], i))
 
     return sum(local_ans)
