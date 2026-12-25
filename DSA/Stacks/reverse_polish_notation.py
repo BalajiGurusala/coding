@@ -17,6 +17,17 @@ Space Complexity: O(n), for the stack.
 
 from typing import List
 
+'''
+Infix Implementation using Reverse Polish Notation (RPN) evaluation.
+The function uses a stack to evaluate the expression by iterating through each token.
+Operands are pushed onto the stack, and when an operator is encountered, the top two operands are popped, the operation is performed, and the result is pushed back onto the stack.
+At the end, the stack contains the final result of the expression.
+
+example:
+Input: ["2", "1", "+", "3", "*"]
+Output: 9
+Explanation: ((2 + 1) * 3) = 9
+'''
 
 def evalRPN(tokens: List[str]) -> int:
         stack = []
